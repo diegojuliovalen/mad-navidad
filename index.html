@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101f39">
+<meta name="description" content="MAD Center te desea una Navidad llena de amor, paz y esperanza.">
+<title>Feliz Navidad · MAD Center</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://navidad.mad-center.com/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_BO">
+<meta property="og:site_name" content="MAD Center">
+<meta property="og:title" content="¡Feliz Navidad! · MAD Center">
+<meta property="og:description" content="Que el nacimiento de Jesús llene tu hogar de amor, paz y esperanza. Un saludo especial de MAD Center.">
+<meta property="og:url" content="https://navidad.mad-center.com/">
+<meta property="og:image" content="https://navidad.mad-center.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Pesebre navideño con la Sagrada Familia, los Reyes Magos, animales y la estrella de Belén. Feliz Navidad te desea MAD Center.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¡Feliz Navidad! · MAD Center">
+<meta name="twitter:description" content="Que el nacimiento de Jesús llene tu hogar de amor, paz y esperanza.">
+<meta name="twitter:image" content="https://navidad.mad-center.com/og-image.jpg">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mad-effects.css">
+</head>
+<body>
+<main id="experience" class="experience">
+ <div class="night" aria-hidden="true"></div>
+ <canvas id="sparkles" aria-hidden="true"></canvas>
+ <header class="brand"><img src="assets/logo.webp" alt="MAD Center" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="brand-fallback" hidden>M<span>A</span>D CENTER</span></header>
+ <div class="content">
+   <div class="headline" aria-live="polite">
+    <div class="message intro"><h1>La esperanza nace<br><em>en las cosas sencillas.</em></h1></div>
+    <div class="message ending"><h2>¡Feliz <span>Navidad!</span></h2><p class="signature">te desea MAD Center.</p></div>
+   </div>
+   <div class="scene" role="img" aria-label="Pesebre formado por pequeñas piezas de melamina, con María, José, el Niño Jesús, los tres Reyes Magos y animalitos bajo la estrella de Belén">
+      <div class="glow"></div>
+      <div class="star-halo"></div>
+      <div class="bethlehem"><i></i></div>
+      <div class="distant-star s1"></div><div class="distant-star s2"></div><div class="distant-star s3"></div><div class="distant-star s4"></div><div class="distant-star s5"></div>
+      <div class="floor-shadow"></div>
+      <div class="stable">
+       <div class="inside"></div><div class="warmth"></div>
+       <div class="board back b1" style="--wood:var(--w3);--x:-124%;--y:-54%;--r:-31deg;--d:.10s"></div>
+       <div class="board back b2" style="--wood:var(--w1);--x:105%;--y:-88%;--r:44deg;--d:.25s"></div>
+       <div class="board back b3" style="--wood:var(--w2);--x:-85%;--y:-100%;--r:-20deg;--d:.40s"></div>
+       <div class="board back b4" style="--wood:var(--w3);--x:132%;--y:-65%;--r:30deg;--d:.55s"></div>
+       <div class="board base" style="--wood:var(--w2);--x:0%;--y:220%;--r:12deg;--d:.20s"></div>
+       <div class="board post post-l" style="--wood:var(--w4);--x:-240%;--y:20%;--r:-50deg;--d:.70s"></div>
+       <div class="board post post-r" style="--wood:var(--w1);--x:250%;--y:40%;--r:60deg;--d:.85s"></div>
+       <div class="board roof roof-l" style="--wood:var(--w3);--x:-23%;--y:-150%;--r:-86deg;--angle:-31deg;--d:1.05s"></div>
+       <div class="board roof roof-r" style="--wood:var(--w5);--x:23%;--y:-160%;--r:86deg;--angle:31deg;--d:1.20s"></div>
+       <div class="board sill" style="--wood:var(--w5);--x:0%;--y:150%;--r:-12deg;--d:1.35s"></div>
+       <img class="nativity-art" src="assets/nativity.webp" alt="" draggable="false">
+
+      </div>
+   </div>
+   <div class="bottom">
+      <p class="wish">Que el nacimiento de Jesús llene tu hogar<br>de <strong>amor, paz y esperanza.</strong></p>
+      <div class="controls">
+       <button id="skip" type="button">Ver saludo <span aria-hidden="true">•••</span></button>
+       <button id="replay" type="button" hidden><span aria-hidden="true">↻</span> Repetir animación</button>
+      </div>
+   </div>
+ </div>
+ <footer>HECHO CON CARIÑO, A TU MEDIDA.</footer>
+</main>
+<script src="script.js"></script>
+<script src="mad-effects.js"></script>
+</body>
+</html>
