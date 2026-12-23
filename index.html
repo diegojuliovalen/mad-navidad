@@ -81,6 +81,19 @@ footer{height:48px;flex-shrink:0;display:grid;place-items:center;color:#a2b1c4;f
 @media (max-width:560px){.nativity-art{width:108%;left:-4%;height:72%;bottom:8.1%}.scene{aspect-ratio:1.29}}
 @media (min-width:760px){.scene{width:590px}}
 
+/* V4: destellos de Navidad, independientes de la animación principal. */
+.nativity-art{pointer-events:auto;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-drag:none}
+.nativity-art:focus-visible{outline:2px solid #ffdf8a;outline-offset:5px;border-radius:10px}
+#nativity-light-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147482997}
+.nativity-light-burst{position:absolute;width:0;height:0;pointer-events:none}
+.nativity-light-halo{position:absolute;left:0;top:0;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#fff7d76b 0%,#ffdb794b 14%,#f8bf4822 38%,transparent 68%);transform:translate(-50%,-50%) scale(.2);animation:nativity-halo 1.05s ease-out both}
+.nativity-light-core{position:absolute;left:0;top:0;width:32px;height:32px;background:#fff8d9;clip-path:polygon(50% 0,58% 41%,100% 50%,58% 59%,50% 100%,42% 59%,0 50%,42% 41%);filter:drop-shadow(0 0 7px #ffd36d);animation:nativity-core .85s ease-out both}
+.nativity-light-spark{position:absolute;left:0;top:0;width:var(--size);height:var(--size);background:#ffe9a1;box-shadow:0 0 9px #ffce65;border-radius:50%;animation:nativity-spark var(--duration) cubic-bezier(.15,.6,.3,1) both;will-change:transform,opacity}
+.nativity-light-spark.star{border-radius:0;background:#fff3c5;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 5px #ffd16a)}
+@keyframes nativity-halo{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes nativity-core{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-20deg)}25%{opacity:.95;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(24deg)}}
+@keyframes nativity-spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}12%{opacity:1}55%{opacity:.78}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.2)}}
+@media(prefers-reduced-motion:reduce){#nativity-light-layer{display:none!important}}
 </style>
 <link rel="stylesheet" href="mad-effects.css">
 </head>
@@ -94,7 +107,7 @@ footer{height:48px;flex-shrink:0;display:grid;place-items:center;color:#a2b1c4;f
     <div class="message intro"><h1>La esperanza nace<br><em>en las cosas sencillas.</em></h1></div>
     <div class="message ending"><h2>¡Feliz <span>Navidad!</span></h2><p class="signature">te desea MAD Center.</p></div>
    </div>
-   <div class="scene" role="img" aria-label="Pesebre formado por pequeñas piezas de melamina, con María, José, el Niño Jesús, los tres Reyes Magos y animalitos bajo la estrella de Belén">
+   <div class="scene" role="group" aria-label="Pesebre formado por pequeñas piezas de melamina, con María, José, el Niño Jesús, los tres Reyes Magos y animalitos bajo la estrella de Belén">
       <div class="glow"></div>
       <div class="star-halo"></div>
       <div class="bethlehem"><i></i></div>
@@ -112,7 +125,7 @@ footer{height:48px;flex-shrink:0;display:grid;place-items:center;color:#a2b1c4;f
        <div class="board roof roof-l" style="--wood:var(--w3);--x:-23%;--y:-150%;--r:-86deg;--angle:-31deg;--d:1.05s"></div>
        <div class="board roof roof-r" style="--wood:var(--w5);--x:23%;--y:-160%;--r:86deg;--angle:31deg;--d:1.20s"></div>
        <div class="board sill" style="--wood:var(--w5);--x:0%;--y:150%;--r:-12deg;--d:1.35s"></div>
-       <img class="nativity-art" src="nativity.webp" alt="" draggable="false">
+       <img class="nativity-art" src="nativity.webp" alt="" role="button" tabindex="0" aria-label="Iluminar el nacimiento" draggable="false">
 
       </div>
    </div>
@@ -128,5 +141,51 @@ footer{height:48px;flex-shrink:0;display:grid;place-items:center;color:#a2b1c4;f
 </main>
 <script src="script.js"></script>
 <script src="mad-effects.js"></script>
+<script id="nativity-lights">
+(function(){
+  'use strict';
+  const art=document.querySelector('.nativity-art');
+  if(!art)return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const layer=document.createElement('div');
+  layer.id='nativity-light-layer';
+  layer.setAttribute('aria-hidden','true');
+  document.body.appendChild(layer);
+  const add=(parent,klass)=>{
+    const e=document.createElement('span');
+    e.className=klass;parent.appendChild(e);return e;
+  };
+  function burst(x,y){
+    if(reduce.matches)return;
+    while(layer.children.length>=5)layer.firstElementChild.remove();
+    const group=add(layer,'nativity-light-burst');
+    group.style.left=x+'px';group.style.top=y+'px';
+    add(group,'nativity-light-halo');add(group,'nativity-light-core');
+    const radius=Math.min(145,Math.max(80,window.innerWidth*.18));
+    for(let i=0;i<24;i++){
+      const star=i%4===0;
+      const p=add(group,'nativity-light-spark'+(star?' star':''));
+      const angle=i/24*Math.PI*2+(Math.random()-.5)*.34;
+      const r=radius*(.38+Math.random()*.62);
+      p.style.setProperty('--dx',(Math.cos(angle)*r).toFixed(1)+'px');
+      p.style.setProperty('--dy',(Math.sin(angle)*r-10).toFixed(1)+'px');
+      p.style.setProperty('--size',(star?9+Math.random()*10:3+Math.random()*4).toFixed(1)+'px');
+      p.style.setProperty('--rot',(Math.random()*160-80).toFixed(0)+'deg');
+      p.style.setProperty('--duration',(750+Math.random()*550).toFixed(0)+'ms');
+    }
+    window.setTimeout(()=>group.remove(),1400);
+  }
+  const center=()=>{const r=art.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);};
+  art.addEventListener('click',e=>{
+    if(!art.complete||!art.naturalWidth||Number(getComputedStyle(art).opacity)<.15)return;
+    if(e.detail===0)center();else burst(e.clientX,e.clientY);
+  });
+  art.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    e.preventDefault();if(!e.repeat&&art.complete&&art.naturalWidth)center();
+  });
+})();
+
+</script>
 </body>
 </html>
