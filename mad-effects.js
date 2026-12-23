@@ -1,10 +1,10 @@
 /* Cursor, virutas y pulsaciones corporativas de MAD Center.
-   Adaptación autónoma: las texturas se sirven desde assets/ del micrositio. */
+   Adaptación autónoma: las texturas se sirven desde la raíz del micrositio. */
 (function(){
  'use strict';
  if(window.__madDudaFxInstalled || !document.body || !window.PointerEvent || !window.matchMedia) return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(any-pointer: fine)');
- const textures=['assets/chips/chip-1.webp','assets/chips/chip-2.webp','assets/chips/chip-3.webp','assets/chips/chip-4.webp','assets/chips/chip-5.webp'];
+ const textures=['chip-1.webp','chip-2.webp','chip-3.webp','chip-4.webp','chip-5.webp'];
  const edges=['#a97d59','#686259','#b9a184','#a5744e','#94754b'];
  const symbol='<svg viewBox="0 0 1157 914" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M29 33 L24 43 L22 55 L23 896 L135 896 L136 147 L143 148 L424 247 L428 250 L285 300 L272 311 L266 322 L264 329 L264 690 L269 705 L278 716 L288 722 L560 818 L581 823 L590 822 L863 726 L881 718 L892 706 L897 693 L897 562 L786 562 L784 630 L774 647 L759 657 L588 716 L571 715 L400 655 L385 642 L380 633 L378 626 L378 394 L383 381 L397 367 L411 361 L1016 148 L1023 147 L1024 896 L1136 896 L1136 52 L1131 39 L1119 26 L1108 20 L1099 18 L1088 18 L1073 22 L580 196 L71 17 L58 16 L44 20 Z"/><path d="M618 320 L621 323 L742 365 L754 373 L763 384 L766 392 L768 414 L768 459 L879 459 L880 331 L874 314 L860 301 L773 269 L763 268 Z"/></svg>';
  const layer=document.createElement('div'); layer.id='mad-duda-fx-layer'; layer.setAttribute('aria-hidden','true');
